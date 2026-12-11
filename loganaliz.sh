@@ -2,7 +2,7 @@
 set -u
 
 APP="loganaliz"
-VERSION="0.1.0"
+VERSION="0.2.0"
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 
 HOME_DIR="${HOME:-/tmp}"
@@ -128,13 +128,164 @@ valid_date() {
   date -d "$1" >/dev/null 2>&1
 }
 
-filter_date() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+filter_date() {
+  local giris=$1 cikis=$2
 
-filter_keyword() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+  if [[ -z $FROM_DATE && -z $TO_DATE ]]; then
+    cp "$giris" "$cikis"
+    return 0
+  fi
 
-analyze() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+  awk -v from="$FROM_DATE" -v to="$TO_DATE" -v year="$(date '+%Y')" -v month="$((10#$(date '+%m')))" '
+    BEGIN {
+      split("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", m, " ")
+      for (i = 1; i <= 12; i++) MO[m[i]] = i
+    }
+    {
+      day = ""
+      if ($0 ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) {
+        day = substr($0, 1, 10)
+      } else if ($0 ~ /^[A-Z][a-z][a-z] [ 0-9][0-9] /) {
+        mo = MO[substr($0, 1, 3)]
+        d = substr($0, 5, 2) + 0
+        y = year + 0
+        if (mo > month + 2) y = y - 1
+        day = sprintf("%04d-%02d-%02d", y, mo, d)
+      }
+      if (day == "") next
+      if (from != "" && day < from) next
+      if (to != "" && day > to) next
+      print
+    }
+  ' "$giris" >"$cikis"
+}
 
-write_report() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+filter_keyword() {
+  local giris=$1 cikis=$2
+
+  if [[ -n $KEYWORD ]]; then
+    grep -i -- "$KEYWORD" "$giris" >"$cikis" || true
+  else
+    cp "$giris" "$cikis"
+  fi
+}
+
+analyze() {
+  [[ -n $LOG ]] || die 2 "Log dosyası belirtilmedi"
+  [[ -e $LOG ]] || die 2 "Log dosyası bulunamadı: $LOG"
+  [[ -r $LOG ]] || die 4 "Log okunamıyor (yetki): $LOG"
+  [[ $TOP_N =~ ^[0-9]+$ ]] || die 2 "TOP_N sayı olmalı"
+  [[ $THRESHOLD =~ ^[0-9]+$ ]] || die 2 "THRESHOLD sayı olmalı"
+  [[ -n $TOP ]] || TOP=$TOP_N
+  [[ $TOP =~ ^[0-9]+$ ]] || die 2 "TOP sayı olmalı"
+  ((TOP >= 1)) || die 2 "TOP en az 1 olmalı"
+
+  if [[ -n $FROM_DATE ]]; then
+    valid_date "$FROM_DATE" || die 2 "Geçersiz başlangıç tarihi: $FROM_DATE (YYYY-AA-GG)"
+  fi
+  if [[ -n $TO_DATE ]]; then
+    valid_date "$TO_DATE" || die 2 "Geçersiz bitiş tarihi: $TO_DATE (YYYY-AA-GG)"
+  fi
+  if [[ -n $FROM_DATE && -n $TO_DATE && $FROM_DATE > $TO_DATE ]]; then
+    die 2 "Başlangıç tarihi bitişten sonra olamaz"
+  fi
+
+  IS_DIZIN="$(mktemp -d)" || die 1 "Geçici dizin oluşturulamadı"
+  trap '[[ -n $IS_DIZIN ]] && rm -rf "$IS_DIZIN"' EXIT
+
+  TOTAL=$(wc -l <"$LOG")
+  filter_date "$LOG" "$IS_DIZIN/tarih.txt"
+  filter_keyword "$IS_DIZIN/tarih.txt" "$IS_DIZIN/kelime.txt"
+  MATCHED=$(wc -l <"$IS_DIZIN/kelime.txt")
+
+  FAIL=$(grep -ciE 'failed password|authentication failure|invalid user|incorrect password' "$IS_DIZIN/kelime.txt" || true)
+  OK=$(grep -c 'Accepted' "$IS_DIZIN/kelime.txt" || true)
+
+  grep -iE 'failed password|authentication failure|invalid user' "$IS_DIZIN/kelime.txt" 2>>"$HATA_DOSYA" |
+    grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' |
+    sort | uniq -c | sort -rn | head -n "$TOP" >"$IS_DIZIN/ip.txt"
+
+  grep -iE 'error|failed|failure|denied|refused|timeout' "$IS_DIZIN/kelime.txt" 2>>"$HATA_DOSYA" |
+    sed -E -e 's/^[A-Z][a-z]{2} [ 0-9]{1,2} [0-9]{2}:[0-9]{2}:[0-9]{2} [^ ]+ //' \
+      -e 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.]+[^ ]* [^ ]+ //' |
+    sed -E -e 's/\[[0-9]+\]//g' -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g' -e 's/[0-9]+/<n>/g' |
+    sort | uniq -c | sort -rn | head -n "$TOP" >"$IS_DIZIN/hata.txt"
+
+  head -n 5 "$IS_DIZIN/kelime.txt" >"$IS_DIZIN/ornek.txt" 2>/dev/null || true
+
+  write_report
+  log_msg "Analiz bitti: $RAPOR"
+}
+
+write_report() {
+  local stamp
+  stamp="$(date '+%Y%m%d-%H%M%S')"
+
+  if [[ -z $OUT ]]; then
+    RAPOR="$REPORT_DIR/log-rapor-$stamp.txt"
+  elif [[ -d $OUT ]]; then
+    RAPOR="$OUT/log-rapor-$stamp.txt"
+  else
+    RAPOR="$OUT"
+  fi
+
+  mkdir -p "$(dirname "$RAPOR")" 2>/dev/null || die 4 "Rapor dizini oluşturulamadı"
+
+  {
+    echo "=============================================="
+    echo "              LOG ANALİZ RAPORU"
+    echo "=============================================="
+    echo "Rapor zamanı   : $(date '+%Y-%m-%d %H:%M:%S')"
+    echo "Log dosyası    : $LOG"
+    echo "Tarih aralığı  : ${FROM_DATE:-yok} - ${TO_DATE:-yok}"
+    echo "Anahtar kelime : ${KEYWORD:-(yok)}"
+    echo
+    echo "1) ÖZET"
+    echo "----------------------------------------------"
+    echo "Okunan satır        : $TOTAL"
+    echo "Filtreden geçen     : $MATCHED"
+    echo "Başarısız giriş     : $FAIL"
+    echo "Başarılı giriş      : $OK"
+    echo
+    echo "2) EN ÇOK DENEYEN IP ADRESLERİ"
+    echo "----------------------------------------------"
+    if [[ -s $IS_DIZIN/ip.txt ]]; then
+      awk '{ printf "  %-6s %s\n", $1, $2 }' "$IS_DIZIN/ip.txt"
+    else
+      echo "  kayıt yok"
+    fi
+    echo
+    echo "3) EN SIK GÖRÜLEN HATA MESAJLARI"
+    echo "----------------------------------------------"
+    if [[ -s $IS_DIZIN/hata.txt ]]; then
+      sed 's/^[[:space:]]*/  /' "$IS_DIZIN/hata.txt"
+    else
+      echo "  kayıt yok"
+    fi
+    echo
+    echo "4) ÖRNEK KAYITLAR"
+    echo "----------------------------------------------"
+    if [[ -s $IS_DIZIN/ornek.txt ]]; then
+      sed 's/^/  /' "$IS_DIZIN/ornek.txt"
+    else
+      echo "  kayıt yok"
+    fi
+    echo
+    echo "5) UYARILAR"
+    echo "----------------------------------------------"
+    if ((FAIL >= THRESHOLD)); then
+      echo "  [!] $FAIL başarısız giriş denemesi, eşiği ($THRESHOLD) aştı."
+    fi
+    if ((MATCHED == 0)); then
+      echo "  [!] Süzgeçlere uyan kayıt bulunamadı."
+    fi
+    if ((FAIL < THRESHOLD && MATCHED > 0)); then
+      echo "  Önemli bir uyarı yok."
+    fi
+    echo
+    echo "Rapor sonu - $APP v$VERSION"
+  } >"$RAPOR" || die 4 "Rapor yazılamadı"
+}
 
 cron_add() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
 

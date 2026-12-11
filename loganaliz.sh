@@ -2,7 +2,7 @@
 set -u
 
 APP="loganaliz"
-VERSION="0.2.0"
+VERSION="0.3.0"
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 
 HOME_DIR="${HOME:-/tmp}"
@@ -293,7 +293,31 @@ cron_remove() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
 
 cron_list() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
 
-gui_main() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+gui_main() {
+  need zenity
+  [[ -n ${DISPLAY:-} ]] || die 3 "Grafik oturum bulunamadı"
+
+  local secim form
+  secim=$(zenity --list --title="Log Analiz" --text="İşlem seçin:" \
+    --column="No" --column="İşlem" 1 "Analiz et" 2 "Çıkış" 2>/dev/null) || exit 0
+  secim="${secim%%|*}"
+  [[ $secim == 1 ]] || exit 0
+
+  LOG=$(zenity --file-selection --title="Log dosyası seçin" --filename="$LOG_DIR/" 2>/dev/null) || exit 0
+  [[ -f $LOG ]] || die 4 "Dosya bulunamadı: $LOG"
+
+  form=$(zenity --forms --title="Parametreler" --width=500 \
+    --add-entry="Başlangıç tarihi (YYYY-AA-GG)" \
+    --add-entry="Bitiş tarihi (YYYY-AA-GG)" \
+    --add-entry="Anahtar kelime" \
+    --add-entry="Listelenecek kayıt sayısı" 2>/dev/null) || exit 0
+
+  IFS='|' read -r FROM_DATE TO_DATE KEYWORD_OPT TOP <<<"$form"
+  [[ -n $KEYWORD_OPT ]] && KEYWORD="$KEYWORD_OPT"
+
+  analyze
+  zenity --text-info --title="Rapor" --filename="$RAPOR" --width=900 --height=600 2>/dev/null || true
+}
 
 tui_main() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
 

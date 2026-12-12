@@ -2,7 +2,7 @@
 set -u
 
 APP="loganaliz"
-VERSION="0.3.0"
+VERSION="0.4.0"
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 
 HOME_DIR="${HOME:-/tmp}"
@@ -319,7 +319,27 @@ gui_main() {
   zenity --text-info --title="Rapor" --filename="$RAPOR" --width=900 --height=600 2>/dev/null || true
 }
 
-tui_main() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+tui_main() {
+  need whiptail
+  [[ -t 0 ]] || die 3 "TUI için terminal gerekli"
+
+  local secim
+  secim=$(whiptail --title "Log Analiz" --menu "İşlem seçin:" 15 60 3 \
+    1 "Analiz et" 2 "Çıkış" 3>&1 1>&2 2>&3) || exit 0
+  [[ $secim == 1 ]] || exit 0
+
+  LOG=$(whiptail --title "Log Analiz" --inputbox "Log dosyası yolu:" 10 70 "$LOG_DIR/auth.log" 3>&1 1>&2 2>&3) || exit 0
+  [[ -f $LOG ]] || die 4 "Dosya bulunamadı: $LOG"
+
+  FROM_DATE=$(whiptail --title "Log Analiz" --inputbox "Başlangıç tarihi (YYYY-AA-GG):" 10 70 3>&1 1>&2 2>&3) || exit 0
+  TO_DATE=$(whiptail --title "Log Analiz" --inputbox "Bitiş tarihi (YYYY-AA-GG):" 10 70 3>&1 1>&2 2>&3) || exit 0
+  KEYWORD_OPT=$(whiptail --title "Log Analiz" --inputbox "Anahtar kelime:" 10 70 3>&1 1>&2 2>&3) || exit 0
+  [[ -n $KEYWORD_OPT ]] && KEYWORD="$KEYWORD_OPT"
+  TOP=$(whiptail --title "Log Analiz" --inputbox "Listelenecek kayıt sayısı:" 10 70 "$TOP_N" 3>&1 1>&2 2>&3) || exit 0
+
+  analyze
+  whiptail --title "Rapor" --scrolltext --textbox "$RAPOR" 35 100 3>&1 1>&2 2>&3 || true
+}
 
 usage() {
   cat <<'EOF'

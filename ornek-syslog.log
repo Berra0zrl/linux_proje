@@ -1,0 +1,41 @@
+2025-11-28T08:00:01.123456+03:00 pardus systemd[1]: Starting Daily apt upgrade and clean activities...
+2025-11-28T08:00:04.220011+03:00 pardus systemd[1]: apt-daily-upgrade.service: Succeeded.
+2025-11-28T08:02:11.004512+03:00 pardus kernel: [ 1234.567890] eth0: link up, 1000 Mbps, full duplex
+2025-11-28T08:05:31.771003+03:00 pardus systemd[1]: Started Network Manager Wait Online.
+2025-11-28T08:10:12.556677+03:00 pardus NetworkManager[801]: <info>  [1701152612.5566] device (eth0): state change: activated -> activated
+2025-11-28T08:15:00.999888+03:00 pardus systemd[1]: Starting Update APT package index...
+2025-11-28T08:15:44.123123+03:00 pardus kernel: [ 2011.123456] Out of memory: Killed process 3321 (firefox) total-vm:3145728kB
+2025-11-28T08:20:11.333444+03:00 pardus nginx[1201]: 2025/11/28 08:20:11 [error] 1201#1201: *41 connect() failed (111: Connection refused) while connecting to upstream
+2025-11-28T08:22:45.888777+03:00 pardus nginx[1201]: 2025/11/28 08:22:45 [error] 1201#1201: *42 upstream timed out (110: Connection timed out) while reading response header
+2025-11-28T08:30:00.101010+03:00 pardus CRON[4200]: (root) CMD (/usr/local/bin/backup.sh --daily)
+2025-11-28T08:31:02.202020+03:00 pardus systemd[1]: backup.service: Main process exited, code=exited, status=1/FAILURE
+2025-11-28T08:31:02.303030+03:00 pardus systemd[1]: backup.service: Failed with result 'exit-code'.
+2025-11-28T08:31:03.404040+03:00 pardus systemd[1]: Failed to start Daily backup job.
+2025-11-28T08:45:19.515151+03:00 pardus dbus-daemon[802]: [system] Successfully activated service 'org.freedesktop.systemd1'
+2025-11-28T09:00:00.616161+03:00 pardus systemd[1]: Starting Cleanup of Temporary Directories...
+2025-11-28T09:00:03.717171+03:00 pardus systemd[1]: systemd-tmpfiles-clean.service: Succeeded.
+2025-11-28T09:05:44.818181+03:00 pardus kernel: [ 5011.909090] usb 1-1: device descriptor read/64, error -110
+2025-11-28T09:12:00.919191+03:00 pardus kernel: [ 5387.121212] EXT4-fs (sda2): error count since last fsck: 2
+2025-11-28T09:20:31.020202+03:00 pardus nginx[1201]: 2025/11/28 09:20:31 [error] 1201#1201: *57 open() "/var/www/html/favicon.ico" failed (2: No such file or directory)
+2025-11-28T09:30:00.121212+03:00 pardus systemd[1]: Started Session 15 of user berna.
+2025-11-28T09:45:12.232323+03:00 pardus systemd[1]: apt-daily.service: Succeeded.
+2025-11-28T10:00:00.343434+03:00 pardus systemd[1]: Starting Rotate log files...
+2025-11-28T10:00:02.454545+03:00 pardus systemd[1]: logrotate.service: Succeeded.
+2025-11-28T10:15:55.565656+03:00 pardus kernel: [ 6111.676767] TCP: request_sock_TCP: Possible SYN flooding on port 80. Sending cookies.
+2025-11-28T10:30:00.676767+03:00 pardus systemd[1]: Starting Fingerprint Authentication Daemon...
+2025-11-28T10:30:01.787878+03:00 pardus systemd[1]: Started Fingerprint Authentication Daemon.
+2025-11-28T11:00:00.898989+03:00 pardus CRON[4600]: (root) CMD (/usr/bin/logrotate /etc/logrotate.conf)
+2025-11-28T11:15:30.909090+03:00 pardus nginx[1201]: 2025/11/28 11:15:30 [error] 1201#1201: *88 connect() failed (111: Connection refused) while connecting to upstream
+2025-11-28T11:30:00.010101+03:00 pardus systemd[1]: Run backup.service failed: unit is masked.
+2025-11-28T12:00:00.111111+03:00 pardus systemd[1]: Starting Daily apt upgrade and clean activities...
+2025-11-28T12:00:05.222222+03:00 pardus systemd[1]: apt-daily-upgrade.service: Succeeded.
+2025-11-29T08:00:01.333333+03:00 pardus systemd[1]: Starting Daily apt upgrade and clean activities...
+2025-11-29T08:00:04.444444+03:00 pardus systemd[1]: apt-daily-upgrade.service: Succeeded.
+2025-11-29T08:30:00.555555+03:00 pardus kernel: [ 9876.123456] EXT4-fs (sda2): error count since last fsck: 3
+2025-11-29T09:00:00.666666+03:00 pardus nginx[1201]: 2025/11/29 09:00:00 [error] 1201#1201: *99 upstream timed out (110: Connection timed out) while reading response header
+2025-11-29T10:10:10.777777+03:00 pardus systemd[1]: Failed to start Daily backup job.
+2025-11-29T10:10:11.888888+03:00 pardus systemd[1]: backup.service: Failed with result 'exit-code'.
+2025-11-30T07:45:00.999999+03:00 pardus systemd[1]: Started Session 16 of user berna.
+2025-11-30T07:46:00.101010+03:00 pardus sudo[5100]: berna : TTY=pts/0 ; PWD=/home/berna ; USER=root ; COMMAND=/usr/bin/apt install vim
+2025-11-30T08:00:00.202020+03:00 pardus systemd[1]: Starting Cleanup of Temporary Directories...
+2025-11-30T08:00:02.303030+03:00 pardus systemd[1]: systemd-tmpfiles-clean.service: Succeeded.

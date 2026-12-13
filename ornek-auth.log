@@ -1,0 +1,82 @@
+Nov 28 09:58:01 pardus systemd[1]: Starting Daily apt upgrade and clean activities...
+Nov 28 09:58:02 pardus systemd[1]: apt-daily-upgrade.service: Succeeded.
+Nov 28 10:00:11 pardus CRON[4211]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Nov 28 10:12:03 pardus sshd[4501]: Failed password for root from 203.0.113.66 port 5522 ssh2
+Nov 28 10:12:05 pardus sshd[4501]: Failed password for root from 203.0.113.66 port 5522 ssh2
+Nov 28 10:12:07 pardus sshd[4501]: Failed password for root from 203.0.113.66 port 5522 ssh2
+Nov 28 10:12:09 pardus sshd[4501]: error: maximum authentication attempts exceeded for root from 203.0.113.66 port 5522 ssh2 [preauth]
+Nov 28 10:12:09 pardus sshd[4501]: Disconnected from authenticating user root 203.0.113.66 port 5522 [preauth]
+Nov 28 10:15:31 pardus sshd[4520]: Invalid user admin from 198.51.100.23 port 40122
+Nov 28 10:15:32 pardus sshd[4520]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.23 user=admin
+Nov 28 10:15:34 pardus sshd[4520]: Failed password for invalid user admin from 198.51.100.23 port 40122 ssh2
+Nov 28 10:16:02 pardus sshd[4522]: Failed password for invalid user admin from 198.51.100.23 port 40130 ssh2
+Nov 28 10:16:40 pardus sshd[4524]: Failed password for invalid user admin from 198.51.100.23 port 40144 ssh2
+Nov 28 10:17:11 pardus sshd[4526]: Invalid user oracle from 203.0.113.66 port 40001
+Nov 28 10:17:12 pardus sshd[4526]: Failed password for invalid user oracle from 203.0.113.66 port 40001 ssh2
+Nov 28 10:18:03 pardus sshd[4530]: Invalid user test from 192.0.2.44 port 33444
+Nov 28 10:18:04 pardus sshd[4530]: Failed password for invalid user test from 192.0.2.44 port 33444 ssh2
+Nov 28 10:18:44 pardus sshd[4532]: Failed password for invalid user test from 192.0.2.44 port 33456 ssh2
+Nov 28 10:20:00 pardus sudo[4600]: pam_unix(sudo:auth): authentication failure; logname=berna uid=1000 euid=0 tty=/dev/pts/1 ruser=berna rhost= user=berna
+Nov 28 10:20:02 pardus sudo[4600]: berna : 1 incorrect password attempt ; TTY=pts/1 ; PWD=/home/berna ; USER=root ; COMMAND=/usr/bin/apt update
+Nov 28 10:21:10 pardus sshd[4610]: Accepted publickey for berna from 192.168.1.15 port 52100 ssh2: ED25519 SHA256:AbCdEfGhIjKlMnOpQrStUvWxYz0123456789
+Nov 28 10:21:10 pardus sshd[4610]: pam_unix(sshd:session): session opened for user berna(uid=1000) by berna(uid=0)
+Nov 28 10:21:15 pardus systemd-logind[812]: New session 42 of user berna.
+Nov 28 10:25:44 pardus sshd[4700]: Failed password for root from 203.0.113.66 port 5530 ssh2
+Nov 28 10:25:46 pardus sshd[4700]: Failed password for root from 203.0.113.66 port 5530 ssh2
+Nov 28 10:25:48 pardus sshd[4700]: Failed password for root from 203.0.113.66 port 5530 ssh2
+Nov 28 10:25:50 pardus sshd[4700]: Failed password for root from 203.0.113.66 port 5530 ssh2
+Nov 28 10:30:02 pardus CRON[4800]: (root) CMD (/usr/bin/logrotate /etc/logrotate.conf)
+Nov 28 10:31:12 pardus systemd[1]: logrotate.service: Succeeded.
+Nov 28 10:33:20 pardus sshd[4900]: Invalid user postgres from 203.0.113.66 port 40122
+Nov 28 10:33:21 pardus sshd[4900]: Failed password for invalid user postgres from 203.0.113.66 port 40122 ssh2
+Nov 28 10:34:05 pardus sshd[4902]: Failed password for invalid user postgres from 203.0.113.66 port 40130 ssh2
+Nov 28 10:35:00 pardus dbus-daemon[801]: [system] Successfully activated service 'org.freedesktop.systemd1'
+Nov 28 10:36:41 pardus sshd[4910]: Failed password for berna from 203.0.113.66 port 5601 ssh2
+Nov 28 10:36:43 pardus sshd[4910]: Failed password for berna from 203.0.113.66 port 5601 ssh2
+Nov 28 10:40:00 pardus systemd[1]: Starting Cleanup of Temporary Directories...
+Nov 28 10:40:03 pardus systemd[1]: systemd-tmpfiles-clean.service: Succeeded.
+Nov 28 10:45:12 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:14 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:16 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:18 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:20 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:22 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:45:24 pardus sshd[5000]: Failed password for root from 203.0.113.66 port 5610 ssh2
+Nov 28 10:46:00 pardus sshd[5003]: Invalid user ubuntu from 198.51.100.23 port 41000
+Nov 28 10:46:01 pardus sshd[5003]: Failed password for invalid user ubuntu from 198.51.100.23 port 41000 ssh2
+Nov 28 10:47:30 pardus sshd[5006]: Invalid user git from 198.51.100.23 port 41020
+Nov 28 10:47:31 pardus sshd[5006]: Failed password for invalid user git from 198.51.100.23 port 41020 ssh2
+Nov 28 10:48:02 pardus sshd[5008]: Failed password for invalid user git from 198.51.100.23 port 41030 ssh2
+Nov 28 10:50:00 pardus systemd[1]: Started Session 43 of user berna.
+Nov 28 10:52:31 pardus sshd[5015]: Failed password for invalid user admin from 198.51.100.23 port 41055 ssh2
+Nov 28 10:53:40 pardus sshd[5017]: Failed password for invalid user admin from 198.51.100.23 port 41060 ssh2
+Nov 28 10:55:12 pardus sshd[5020]: REQUEST: Failed to authenticate user test from 192.0.2.44 port 33500
+Nov 28 10:58:01 pardus sshd[5024]: Accepted password for berna from 192.168.1.15 port 52200 ssh2
+Nov 28 10:58:01 pardus sshd[5024]: pam_unix(sshd:session): session opened for user berna(uid=1000) by berna(uid=0)
+Nov 28 11:02:33 pardus systemd[1]: Starting Update APT package index...
+Nov 28 11:02:51 pardus systemd[1]: apt-daily.service: Succeeded.
+Nov 28 11:05:10 pardus sshd[5100]: Failed password for root from 203.0.113.66 port 5700 ssh2
+Nov 28 11:05:12 pardus sshd[5100]: Failed password for root from 203.0.113.66 port 5700 ssh2
+Nov 28 11:05:14 pardus sshd[5100]: Failed password for root from 203.0.113.66 port 5700 ssh2
+Nov 28 11:05:16 pardus sshd[5100]: error: maximum authentication attempts exceeded for root from 203.0.113.66 port 5700 ssh2 [preauth]
+Nov 28 11:10:00 pardus kernel: [12345.678901] Out of memory: Killed process 4321 (chrome) total-vm:2048000kB
+Nov 28 11:12:45 pardus sshd[5120]: Invalid user ftp from 203.0.113.66 port 40200
+Nov 28 11:12:46 pardus sshd[5120]: Failed password for invalid user ftp from 203.0.113.66 port 40200 ssh2
+Nov 28 11:15:00 pardus systemd[1]: Started Fingerprint Authentication Daemon.
+Nov 28 11:20:22 pardus sudo[5200]: berna : user NOT in sudoers ; TTY=pts/2 ; PWD=/home/berna ; USER=root ; COMMAND=/usr/bin/systemctl restart ssh
+Nov 28 11:25:01 pardus sshd[5210]: Failed password for invalid user admin from 198.51.100.23 port 41100 ssh2
+Nov 28 11:25:03 pardus sshd[5210]: Failed password for invalid user admin from 198.51.100.23 port 41100 ssh2
+Nov 28 11:26:14 pardus sshd[5212]: Failed password for invalid user admin from 198.51.100.23 port 41110 ssh2
+Nov 28 11:30:00 pardus CRON[5300]: (root) CMD (/usr/local/bin/backup.sh --daily)
+Nov 28 11:34:09 pardus sshd[5310]: Failed password for root from 203.0.113.66 port 5800 ssh2
+Nov 28 11:34:11 pardus sshd[5310]: Failed password for root from 203.0.113.66 port 5800 ssh2
+Nov 28 11:40:00 pardus systemd[1]: Starting Rotate log files...
+Nov 28 11:40:01 pardus systemd[1]: logrotate.service: Succeeded.
+Nov 28 11:44:52 pardus sshd[5350]: Failed password for invalid user test from 192.0.2.44 port 33600 ssh2
+Nov 28 11:55:00 pardus sshd[5400]: Accepted publickey for berna from 192.168.1.20 port 52300 ssh2: ED25519 SHA256:ZzYyXxWwVvUuTtSsRrQqPpOoNnMmLlKkJj
+Nov 28 11:55:00 pardus sshd[5400]: pam_unix(sshd:session): session opened for user berna(uid=1000) by berna(uid=0)
+Dec  1 08:00:01 pardus systemd[1]: Starting Daily apt upgrade and clean activities...
+Dec  1 08:00:03 pardus systemd[1]: apt-daily-upgrade.service: Succeeded.
+Dec  1 08:15:22 pardus sshd[6100]: Failed password for root from 203.0.113.66 port 5900 ssh2
+Dec  1 08:15:24 pardus sshd[6100]: Failed password for root from 203.0.113.66 port 5900 ssh2
+Dec  1 08:30:00 pardus systemd[1]: Started Session 44 of user berna.

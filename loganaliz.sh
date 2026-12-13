@@ -2,7 +2,7 @@
 set -u
 
 APP="loganaliz"
-VERSION="0.4.0"
+VERSION="1.0.0"
 SCRIPT_PATH="$(readlink -f "$0" 2>/dev/null || echo "$0")"
 
 HOME_DIR="${HOME:-/tmp}"
@@ -287,11 +287,31 @@ write_report() {
   } >"$RAPOR" || die 4 "Rapor yazılamadı"
 }
 
-cron_add() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+cron_add() {
+  local time=${1:-$CRON_TIME}
+  local line
 
-cron_remove() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+  need crontab
+  line="$time $SCRIPT_PATH --mode cli --auto --quiet --out \"$REPORT_DIR/\" >> \"$LOG_DOSYA\" 2>> \"$HATA_DOSYA\" # loganaliz"
 
-cron_list() { die 3 "Bu özellik bu sürümde henüz eklenmedi."; }
+  { crontab -l 2>/dev/null | grep -v '# loganaliz' || true; echo "$line"; } |
+    crontab - 2>/dev/null || die 1 "crontab güncellenemedi"
+
+  echo "Görev eklendi: $time"
+  log_msg "Cron eklendi: $time"
+}
+
+cron_remove() {
+  need crontab
+  crontab -l 2>/dev/null | grep -v '# loganaliz' | crontab - 2>/dev/null || true
+  echo "Görev kaldırıldı"
+  log_msg "Cron kaldirildi"
+}
+
+cron_list() {
+  need crontab
+  crontab -l 2>/dev/null | grep '# loganaliz' || echo "Kayıtlı görev yok"
+}
 
 gui_main() {
   need zenity

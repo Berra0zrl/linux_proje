@@ -11,11 +11,13 @@ Araç üç kipte çalışır: GUI (Zenity), TUI (whiptail) ve CLI (cron dostu). 
 
 ## **Depo Yapısı**
 
-Proje tek bir betik dosyasından oluşur. Rapor ekran görüntüleri dosya içinde sağlanmıştır 
+Proje tek bir betik dosyasından oluşur. Rapor ekran görüntüleri dosya içinde sağlanmıştır
 
-loganaliz.sh          analiz aracı (tek dosya)
-proje_ekran_goruntuleri ekran görüntüleri dosyası
-README.md             bu belgenin Markdown sürümü
+loganaliz.sh -> analiz aracı scripti (tek dosya)
+
+proje_ekran_goruntuleri -> ekran görüntüleri dosyası
+
+README.md -> docx'den markdowna çevrilmiş dosya
 
 # **2\. Özellikler**
 
